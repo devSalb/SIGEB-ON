@@ -1,0 +1,45 @@
+<div class="row">
+    <div class="col-6 h2">
+        A P R O V E I T A M E N T O
+
+    </div>
+    <div class="col-6 text-end"> <span class="h2 fw-bold mark"> {{trimestre}} </span> </div>
+</div>
+<hr>
+
+
+{{#if aproveitamento}}
+<div class="conteiner mt-2">
+    <div class="row mt-5">
+        {{#each cursos}}
+        <form action="/pedagogico/aproveitamentoCursos" method="post">
+            <input type="hidden" name="trimestre" value="{{trimestre}}" id="">
+            <input type="hidden" name="curso" value="{{descricao}}" id="">
+            <input type="hidden" name="idCurso" value="{{_id}}" id="">
+
+            <button type="submit"
+                class="btn btn-secondary h2 text-light col-12 py-3 menu-item2 text-center p-2 h2 bg-secondary mx-1 ms-4 ">
+                {{descricao}} </button>
+        </form>
+        {{else}}
+        {{/each}}
+        <form action="/pedagogico/aproveitamentoCursos" method="post">
+            <input type="hidden" name="curso" value="Todos Cursos" id="">
+            <input type="hidden" name="trimestre" value="{{trimestre}}" id="">
+        <button type="submit" class="btn btn-secondary h2 text-light col-12 py-3 menu-item2 text-center p-2 h2 bg-secondary mx-1 ms-4 ">
+                Aproveitamento de Todos os Cursos </button>
+        </form>
+
+    </div>
+</div>
+{{else}}
+{{!-- Se o aproveitamento ainda não foi gerado --}}
+<div class="div text-center">
+    <form action="/pedagogico/gerarAproveitamento" method="post">
+        <input type="hidden" name="trimestre" value="{{trimestre}}" >
+        <button class="btn btn-sm btn-warning">Gerar aproveitamento</button>
+    </form>
+</div>
+
+{{/if}}
+<hr>

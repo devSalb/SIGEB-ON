@@ -1,0 +1,217 @@
+<h1 class="text-danger mark text-center">DEFINIÇÕES DO SISTEMA</h1>
+<hr>
+
+<div class="conteiner">
+    <div class="row">
+        <div class="col-4 menu-item2 text-center p-4 h2 bg-secondary opacity-50  mx-1 ms-4 "><a href="/admin/backup" class="text-light">Backup</a></div>
+        <div class="col-3 menu-item2 text-center p-4 h2  mx-2 "><a href="pedagogico/#" class="text-light"></a></div>
+        <div class="col-4 menu-item2 text-center p-4 h2 bg-secondary opacity-50 mx-1 "><a href="#" onclick="atribuirCargo()" class="text-light">Atribuir Cargo</a></div>
+    </div>
+    <div class="row">
+        <div class="col-4 menu-item2 text-center p-4 h2 bg-secondary opacity-50  mx-1 ms-4 "><a href="/definicoes/autorizacoes" class="text-light">Autorizações</a></div>
+        <div class="col-3 menu-item2 text-center p-4 h2 bg-warning opacity-50  mx-2 "><a href="pedagogico/#" class="text-light"></a></div>
+        <div class="col-4 menu-item2 text-center p-4 h2 bg-secondary opacity-50 mx-1 "><a href="#" onclick="removerCargo()" class="text-light">Remover Cargo</a></div>
+    </div>
+</div>
+<hr>
+<button onclick="nivelPrivilegio()" class="btn btn-light">Promover Nível de privilegio</button>
+{{#if dev}}
+<button onclick="pagamento()" class="btn btn-light">Pagamento</button>
+<a href="/admin/contactosAlunos" class="btn btn-light">Contactos dos Alunos</a>
+{{else}}{{/if}}
+
+<!-- Modal Atribuir Cargo -->
+
+<div class="modal" tabindex="-1" data-bs-backdrop="static" id="atribuirCargo" >
+  <div class="modal-dialog modal-dialog-centered">
+   <form action="/definicoes/atribuirCargo" method="post">
+       <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title bg-primary p-2 text-center fw-bold text-light">Atribuir Função / Cargo</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body input-box-filtro">
+        <select name="funcionario" id="">
+            <option value="">Seleciona o funcionario</option>
+            {{#each funcionarios}}
+            <option value="{{_id}}"> {{nome}} </option>
+            {{else}}
+            <p>Nenhum funcionário registrado</p>
+            {{/each}}
+        </select>
+      </div>
+      <div class="modal-body input-box-filtro form-controll">
+        <select name="cargo" id="">
+            <option value="">Seleciona o cargo</option>
+            <option value="Chefe de Secção">Chefe de Secção</option>
+            <option value="Coordenador de Curso">Coordenador de Curso</option>
+            <option value="Coordenador de Disciplina">Coordenador de Disciplina</option>
+            <option value="Coordenador de Turma">Coordenador de Turma</option>
+            <option value="Coordenador de Turno">Coordenador de Turno</option>
+            <option value="Júri Presidente">Júri Presidente</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <a href="#" onclick="mostrar2()"><button  type="submit" class="btn btn-primary">Continuar</button></a>
+      </div>
+    </div>
+   </form>
+  </div>
+</div>
+<!-- Modal Remover Cargo -->
+
+<div class="modal" tabindex="-1" data-bs-backdrop="static" id="removerCargo" >
+  <div class="modal-dialog modal-dialog-centered">
+   <form action="/definicoes/removerCargo" method="post">
+       <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title bg-danger p-2 text-center fw-bold text-light">Remover Função / Cargo</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body input-box-filtro">
+        <select name="funcionario" id="">
+            <option value="">Seleciona o funcionario</option>
+            {{#each funcionariosComCargo}}
+            <option value="{{_id}}"> {{nome}} </option>
+            {{else}}
+            <p>Nenhum funcionário registrado</p>
+            {{/each}}
+        </select>
+      </div>
+      
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <a href="#" onclick="mostrar2()"><button  type="submit" class="btn btn-primary">Continuar</button></a>
+      </div>
+    </div>
+   </form>
+  </div>
+</div>
+
+<!-- Modal nivelPrivilegio -->
+<div class="modal" tabindex="-1" data-bs-backdrop="static" id="nivelPrivilegio" >
+  <div class="modal-dialog modal-dialog-centered">
+   <form action="/definicoes/nivelPrivilegio" method="post">
+       <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title bg-primary p-2 text-center fw-bold text-light">Nível de privilégio do Sistema</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body input-box-filtro">
+        <select name="idUsuario" id="">
+            <option value="">Seleciona o Usuário</option>
+            {{#each users}}
+            <option value="{{_id}}"> {{username}} </option>
+            {{else}}
+            <p>Nenhum usuário registrado</p>
+            {{/each}}
+        </select>
+
+        <select name="nivel" id="">
+          <option value="">Seleciona</option>
+          <option value="1">Nível 1</option>
+          <option value="2">Nível 2</option>
+          <option value="3">Nível 3</option>
+          <option value="4">Nível 4</option>
+          <option value="5">Nível 5</option>
+          <option value="0">Nenhum</option>
+        </select>
+      </div>
+      
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <a href="#" onclick="mostrar2()"><button  type="submit" class="btn btn-primary">Continuar</button></a>
+      </div>
+    </div>
+   </form>
+  </div>
+</div>
+<!-- Modal pagamento -->
+<div class="modal" tabindex="-1" data-bs-backdrop="static" id="pagamento" >
+  <div class="modal-dialog modal-dialog-centered">
+   <form action="/definicoes/pagamento" method="post">
+       <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title bg-primary p-2 text-center fw-bold text-light">P A G A M E N T O S</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+            <div class="text-center lead px-5">Seleciona o mês e o ano limite</div>
+      <div class="modal-body input-box-filtro text-center">
+
+        <select name="mes"  class="2 ms-4">
+          <option value="">Mês limite</option>
+          <option value="1">Janeiro</option>
+          <option value="2">Fevereiro</option>
+          <option value="3">Março</option>
+          <option value="4">Abril</option>
+          <option value="5">Maio</option>
+          <option value="6">Junho</option>
+          <option value="7">Julho</option>
+          <option value="8">Agosto</option>
+          <option value="9">Setembro</option>
+          <option value="10">Outubro</option>
+          <option value="11">Novembro</option>
+          <option value="12">Dezembro</option>
+        </select>
+
+        <select name="anoLimite"  class="2 ms-4">
+          <option value="">Ano limite</option>
+          <option value="2025">2025</option>
+          <option value="2026">2026</option>
+          <option value="2027">2027</option>
+          <option value="2028">2028</option>
+          <option value="2029">2029</option>
+          <option value="2030">2030</option>
+          <option value="2031">2031</option>
+          <option value="2032">2032</option>
+          <option value="2033">2033</option>
+          <option value="2034">2034</option>
+          <option value="2035">2035</option>
+          <option value="2036">2036</option>
+          <option value="2037">2037</option>
+          <option value="2038">2038</option>
+          <option value="2039">2039</option>
+          <option value="2040">2040</option>
+        </select>
+      </div>
+      
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <a href="#" onclick="mostrar2()"><button  type="submit" class="btn btn-primary">Continuar</button></a>
+      </div>
+    </div>
+   </form>
+  </div>
+</div>
+
+
+<script src="assets/bootstrap.bundle.min.js" class="img-fluid"></script>
+<script>
+  function atribuirCargo() {
+    let el = document.getElementById('atribuirCargo');
+    let minha_modal = new bootstrap.Modal(el);
+    minha_modal.show();
+  }
+  
+  function removerCargo() {
+    let el = document.getElementById('removerCargo');
+    let minha_modal = new bootstrap.Modal(el);
+    minha_modal.show();
+  }
+  
+  function nivelPrivilegio() {
+    let el = document.getElementById('nivelPrivilegio');
+    let minha_modal = new bootstrap.Modal(el);
+    minha_modal.show();
+  }
+  
+  function pagamento() {
+    let el = document.getElementById('pagamento');
+    let minha_modal = new bootstrap.Modal(el);
+    minha_modal.show();
+  }
+  
+
+
+</script>

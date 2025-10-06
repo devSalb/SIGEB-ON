@@ -1,0 +1,37 @@
+<h1 class="text-danger mark text-center">DEFINIÇÕES DO SISTEMA</h1>
+<hr>
+<div class="h2 text-info text-center">Remover cargo</div>
+<div class="mark text-danger text-center">Confirma os dados</div>
+<div class="display-6 mt-5 ">Exonerar o(a) senhor(a) <span class="fw-bold">{{funcionarioPro.nome}}</span> do cargo de
+    <span class="text-info">{{funcionarioPro.cargo}}</span>; </div>
+<form action="/definicoes/salvarRemCargo" method="post" class="mt-3">
+    <div class="modal-body input-box-filtro col-4 offset-4 card p-3">
+        <div class="card-body bg-light p-3">
+
+
+            {{#if chefSecc}} <input type="text" name="especifico" placeholder="Informa o nome da Secção"
+                class="form-control text-center" required> {{else}}{{/if}}
+
+            {{#if coordCurso}} <div class=" h5 text-center fw-bold myText-primary text-ml" > Coordenador do {{curso.descricao}} </div> {{else}}{{/if}}
+
+            {{#if coordDisciplina}} <input type="text" name="especifico" placeholder="Informa a Disciplina"
+                class="form-control text-center" required> {{else}}{{/if}}
+
+            {{#if coordTurma}} <select name="especifico" class="form-control"><option value="">Seleciona a Turma</option> {{#each turmas}} <option value="{{_id}}"> {{idClasse.designacao}} - {{codigo}} </option> {{else}} {{/each}} </select> {{else}}{{/if}}
+
+
+            {{#if coordTurno}} <select name="especifico" class="form-control"><option value="">Seleciona o Turno</option>  <option value="matinal"> Período Matinal </option> <option value="vespertino"> Período Vespertino </option> <option value="noturno"> Período Noturno </option> </select> {{else}}{{/if}}
+
+            {{#if juriPresidente}} <div class=" h5 text-center fw-bold myText-primary text-ml" > Júri Presidebte da {{turma.idClasse.designacao}}  {{turma.codigo}} </div> {{else}}{{/if}}
+            
+
+            <div class="mt-3 text-center">
+                <hr>
+                <input type="hidden" name="idFuncionario" value="{{funcionarioPro._id}}">
+                <a href="/definicoes"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button></a>
+                <button type="submit" class="btn btn-danger ms-1">Remover</button>
+            </div>
+        </div>
+    </div>
+</form>
+<div class="text-sm text-center mt-3 text-italic">Ao clicar em salvar e confirmar, estarás a atribuir o cargo de {{cargo}} ao funcionário </div>

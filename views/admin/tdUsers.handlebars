@@ -1,0 +1,23 @@
+<div class="container">
+    <div class="row">
+        <div class="col-8"><h1>Lista de usuarios</h1></div>
+        <div class="col-4 text-end"><a href="/admin/relUserSistema" class="btn bg-info text-light fw-bold">Relatorio de acesso ao sistema</a></div>
+    </div>
+</div>
+<hr>
+<a href="/user/add "><button class="btn btn-primary">Adicionar usuário</button></a>
+{{#each usuarios}}
+<div class="card mt-2">
+    <div class="card-body">
+        <div class="h4">{{username}}</div>
+            <p>{{categoria}}</p>
+            
+
+            <a href="/user/deletUser/{{_id}}"><button class="btn btn-danger btn-sm">Deletar</button></a>
+            <a href="/user/editUser/{{_id}}"><button class="btn btn-primary btn-sm">Editar</button></a>
+    </div>
+</div>
+{{else}}
+    <div class="h3 mt-3">Nenhum usuário registrado</div>
+{{/each}}
+<a href="/admin/listaUserPDF"><button class="btn btn-secondary " > Gerar lista de Usuarios Funcionarios PDF</button></a>

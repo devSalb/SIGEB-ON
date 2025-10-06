@@ -1,0 +1,829 @@
+{{#if msg}}
+<div class="alert alert-success text-center">{{msg}}</div>
+{{else}}
+{{/if}}
+{{#if exist}}
+<div class="alert alert-danger text-center">{{exist}}</div>
+{{else}}
+{{/if}}
+
+<div class="row">
+    <div class="col-9">
+        <h3>
+            <a class="btn" href="/pedagogico/turmas">
+                <</a> <span class="text-secondary">Turma:</span> {{turma.codigo}} - {{classe.designacao}} /
+                    {{curso.descricao}}
+        </h3>
+    </div>
+    <div class="col-3 pt-3">
+        <a href="#" class="btn btn-sm btn-primary " onclick="atribGenero()">At.Genero</a>
+        {{!-- <a href="#" class="btn btn-sm btn-primary " onclick="addAluno()">+Aluno</a> --}}
+        {{#if nivelPrivilegio01}} <a href="#" class="btn btn-sm btn-primary " onclick="addAluno()">+Aluno</a>
+        {{else}}{{/if}}
+        <a href="/pedagogico/turmas" class="btn btn-sm mybtn-primary">Td Turmas</a>
+    </div>
+</div>
+{{#if alunosNaoReconfirmados}}
+<div class="text-center text-light bg-danger"> <span class="fw-bold">AVISO! </span> <span class="lead">
+       - {{alunosNaoReconfirmados.length}} Estudantes desta turma ainda não reconfirmaram a Matrícula </span> </div>
+{{else}}{{/if}}
+<hr>
+<div class="bg-secondary p-2">
+    <div class="row">
+        <div class="col-9 text-sm">
+
+
+            {{#if naoVagas}}
+            <a href="#" class=" btn btn-sm btn-danger">Sem vaga!</a>
+            <span class="text-light text-end">  Alunos da turma {{turma.codigo}},
+                {{curso.descricao}} do ano {{ano.codigo}} </span>
+            {{else}}
+
+            {{#if definicoes.abrirReconfirmacao}}
+            {{#if classe10}}
+            <a href="#" class=" btn btn-sm mybtn-color2" onclick="matricular()">+ Matricular novo aluno</a>
+            <a href="#" class=" btn btn-sm btn-primary" onclick="confirmarMatricula()">++ Confirmar matricula</a>
+            {{else}}
+            <a href="#" class=" btn btn-sm btn-primary" onclick="confirmarMatricula()">++ Confirmar matricula</a>
+            {{/if}}
+            {{else}}{{/if}}
+            <span class="text-light text-center"> Alunos da turma {{turma.codigo}},
+                {{curso.descricao}} do ano {{ano.codigo}} - <span class="fw-bold"> {{turma.periodo}} </span></span>
+
+            {{/if}}
+            
+        </div>
+        <div class="col-3 text-end">
+            <button class="btn btn-sm btn-light" onclick="incluirAluno()">Incluir+</button>
+            <button class="btn btn-sm btn-light" onclick="transfConfirmarMatricula()">*Transferencias</button>
+            <a href="#"><button class="btn btn-sm btn-light">Alunos</button></a>
+            <a href="/turmas/pturma/{{turma._id}}"><button class="btn btn-sm mybtn-color">Professores</button></a>
+
+        </div>
+    </div>
+</div>
+<hr>
+<div class="conteiner">
+    <div class="row lead">
+        <div class="col-2"></div>
+        <div class="col-5">Nome completo</div>
+        <div class="col-2">Idade</div>
+        <div class="col-3">Genero</div>
+    </div>
+    <ol>
+        {{#each alunosMatriculados}}
+        <li>
+
+            <div class="card p-2 mt-2">
+
+                <div class="card-body">
+
+                    <div class="row">
+                        <div class="col-2">FOTO</div>
+                        {{#if matriculado}}
+                        <div class="col-4 h4">{{nome}}</div>
+                        {{else}}
+                        <div class="col-4 h4 text-danger">{{nome}}</div>
+                        {{/if}}
+                        <div class="col-2">{{idade}} anos</div>
+                        <div class="col-2">{{genero}}</div>
+                        <div class="col-2">
+                            <div class="row">
+                                <div class="col-6 text-end">
+                                    <a href="/alunos/ficha/{{_id}}" class="bg-info text-light p-2 btn btn-sm">i</a>
+                                </div>
+                                <div class="col-6">
+                                    {{!-- <a href="/admin/apagarAluno/{{_id}}" method="get"> <button
+                                            class="btn btn-danger btn-sm">Apagar</button> </a> --}}
+                                    {{!-- <a href="/admin/anularMatricula/{{_id}}" method="get"> <button
+                                            class="btn btn-warning btn-sm">Anular M</button> </a> --}}
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </li>
+        {{else}}
+        {{/each}}
+
+    </ol>
+</div>
+<hr>
+<div class="text-center">
+    <a href="/turmas/minipauta/{{turma._id}}"> <button class="btn btn-sm btn-primary">Minipauta</button> </a>
+    <a href="/turmas/gerarLista/{{turma._id}}"> <button class="btn btn-sm btn-primary">Lista</button> </a>
+    <a href="/relatorios/gerarListaDePresenca/{{turma._id}}"> <button type="submit"
+            class="btn btn-sm mybtn-primary">Presença PDF</button></a>
+    <button type="submit" class="btn btn-sm mybtn-primary" onclick="editarTurma()">Editar dados da turma</button>
+    <button type="submit" class="btn btn-sm btn-danger" onclick="eliminarTurma()">Eliminar</button>
+
+    <a href="/relatorios/gerarListaAlunos/{{turma._id}}"> <button class="btn btn-sm btn-secondary">Lista PDF </button>
+    </a>
+    <a href="/turmas/minipautaPDF/{{turma._id}}"><button class="btn btn-sm btn-secondary ">Minipauta PDF</button></a>
+    <a href="/turmas/controlFaltas/{{turma._id}}"><button class="btn btn-sm btn-primary">Faltas</button></a>
+    <a href="/turmas/usuariosTurma/{{turma._id}}"><button class="btn btn-sm btn-primary">Usuários</button></a>
+    <a href="/turmas/userTurmaPDF/{{turma._id}}"> <button class="btn btn-sm mybtn-primary">Gerar PDF</button> </a>
+    <button class="btn btn-sm btn-primary" onclick="transferirAluno()">Transferir</button>
+</div>
+
+</div>
+<hr>
+{{!-- Alunos suspeitos --}}
+{{#if alunosSuspeitos}}
+<div class="text-center text-danger lead">Os nomes dos estudantes abaixo são suspeito. É provável que não têm frequentado a clesse anterior ou vieram transferidos de uma outra escola!</div>
+{{#each alunosSuspeitos}}
+<div class="text-center">
+
+<span class="text-center text-danger text-sm "> {{nome}} </span>; 
+</div>
+{{else}} 
+{{/each}}
+{{else}} {{/if}}
+
+
+
+
+
+<!-- Modal Matricular-->
+
+<div class="modal modal-xl" tabindex="-1" data-bs-backdrop="static" id="matricular">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Nova Matricula: - {{classe10}}</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="container">
+                {{#each candMatricular}}
+                <form action="/turmas/novaMatricula" method="post">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-1"> {{numeroOrd}} </div>
+                                <div class="col-3 h3"> FOTO </div>
+                                <div class="col-3"> {{nome}} </div>
+                                <div class="col-2"> {{idade}} anos </div>
+                                <div class="col-3">
+                                    <input type="hidden" name="idCandidato" value="{{_id}}">
+                                    <input type="hidden" name="idTurma" value="{{idTurma}}">
+                                    <button type="submit" class="btn btn-dark btn-sm">Matricular</button>
+                                    {{!-- <a href="#" class="btn btn-info btn-sm text-light">+ informações</a> --}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                {{else}}
+                <h3 class="text-danger">Não ha mais candidato admitido neste curso</h3>
+                {{/each}}
+            </div>
+
+            <div class="modal-footer text-center">
+                <div class="lead text-info">Apenas candidatos admitidos constam nessa lista</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal addProfessor-->
+<div class="modal" tabindex="-1" data-bs-backdrop="static" id="addProfessor">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Selecionar Professor: - {{classe10}} {{turma.codigo}} </h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="container">
+                {{#each candMatricular}}
+                <form action="/turmas/novaMatricula" method="post">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-3 h2"> FOTO </div>
+                                <div class="col-3"> {{nome}} </div>
+                                <div class="col-3"> {{idade}} anos </div>
+                                <div class="col-3">
+                                    <input type="hidden" name="idCandidato" value="{{_id}}">
+                                    <input type="hidden" name="idTurma" value="{{idTurma}}">
+                                    <button type="submit" class="btn btn-dark btn-sm">Matricular</button>
+                                    <a href="#" class="btn btn-info btn-sm text-light">+ informações</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                {{else}}
+                <h3 class="text-danger">Não ha mais candidato admitido neste curso</h3>
+                {{/each}}
+            </div>
+
+            <div class="modal-footer text-center">
+                <div class="lead text-info">Apenas candidatos admitidos constam nessa lista</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal addAluno com prioridade-->
+<div class="modal" tabindex="-1" data-bs-backdrop="static" id="addAluno">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">{{classe.designacao}} - {{turma.codigo}} </h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="container">
+                <form action="/admin/addAluno" method="post">
+                    <div class="card">
+                        <div class="card-body">
+                            <input type="text" name="nome" placeholder="Insira o nome do aluno" id=""
+                                class="form-control my-2" required>
+                        </div>
+                    </div>
+            </div>
+            <div class="text-center p-3">
+                <input type="hidden" name="idTurma" value="{{turma._id}}" id="">
+                <input type="hidden" name="numBI" value="000Provisorio" id="">
+                <input type="hidden" name="genero" value="Não definido" id="">
+                <input type="hidden" name="classe" value="{{classe.designacao}}" id="" class="form-control my-2">
+                <input type="hidden" name="idClasse" value="{{classe._id}}" id="" class="form-control my-2">
+                <input type="hidden" name="curso" value="{{curso.descricao}}" id="" class="form-control my-2">
+                <input type="hidden" name="idCurso" value="{{curso._id}}" id="" class="form-control my-2">
+                <button type="submit" class="btn btn-success">Adicionar</button>
+            </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+</div>
+
+<!-- Modal eliminarTurma-->
+<div class="modal" tabindex="-1" data-bs-backdrop="static" id="eliminarTurma">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-danger"> Pretendes eliminar esta turma? </h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="container">
+                <form action="/admin/eliminarTurma/" method="post">
+                    <div class="card">
+                        <div class="card-body">
+                            {{classe.designacao}} <br>
+                            <span>Turma: </span>{{turma.codigo}} <br>
+                            <span>Curso: </span>{{curso.descricao}}
+
+                        </div>
+                    </div>
+            </div>
+            <div class="text-center p-3">
+                <input type="hidden" name="idTurma" value="{{turma._id}}" id="">
+                <input type="hidden" name="numBI" value="000Provisorio" id="">
+                <input type="hidden" name="classe" value="{{classe.designacao}}" id="" class="form-control my-2">
+                <input type="hidden" name="idClasse" value="{{classe._id}}" id="" class="form-control my-2">
+                <input type="hidden" name="curso" value="{{curso.descricao}}" id="" class="form-control my-2">
+                <input type="hidden" name="idCurso" value="{{curso._id}}" id="" class="form-control my-2">
+                <button type="submit" class="btn btn-danger">Eliminar</button>
+            </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+</div>
+<!-- Modal editarTurma-->
+<div class="modal" tabindex="-1" data-bs-backdrop="static" id="editarTurma">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <h3 class="modal-title"> Alterar código da turma </h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="container">
+                <form action="/admin/editarTurma/" method="post">
+                    <div class="card">
+                        <label for="codigo" class="mt-2 text-center">Código</label>
+                        <div class="col-6 offset-3">
+                            <input type="text" name="codigo" value="{{turma.codigo}}" class="form-control text-center"
+                                id="">
+                        </div>
+                        <div class="card-body">
+                            <div class="text-center">{{classe.designacao}}</div>
+                            <div class="text-center">Curso: {{curso.descricao}}</div>
+                        </div>
+                    </div>
+            </div>
+            <div class="text-center p-3">
+                <input type="hidden" name="idTurma" value="{{turma._id}}" id="">
+                <input type="hidden" name="numBI" value="000Provisorio" id="">
+                <input type="hidden" name="classe" value="{{classe.designacao}}" id="" class="form-control my-2">
+                <input type="hidden" name="idClasse" value="{{classe._id}}" id="" class="form-control my-2">
+                <input type="hidden" name="curso" value="{{curso.descricao}}" id="" class="form-control my-2">
+                <input type="hidden" name="idCurso" value="{{curso._id}}" id="" class="form-control my-2">
+                <button type="submit" class="btn btn-primary">Alterar</button>
+            </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+</div>
+
+{{!-- atribGenero --}}
+<form action="/admin/atribGenero" method="post">
+    <div class="modal" tabindex="-1" data-bs-backdrop="static" id="atribGenero">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title mytext-primary text-center">Atribui o genero correspondente a cada aluno -
+                        <span> Turma: {{turma.codigo}} </span>
+                    </h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <table class="table-bordered">
+
+
+                        {{#each alunosSemGenero}}
+
+                        <tr>
+
+                            <td class="text-center"> {{numeroOrd}} </td>
+                            <td class="px-2 lead"> {{nome}} </td>
+                            <td class="text-center"> <select name="generos" id="">
+                                    <option value="selecionar">Selecionar</option>
+                                    <option value="M">Masculino</option>
+                                    <option value="F">Feminino</option>
+                                </select></td>
+                        </tr>
+
+
+                        {{else}}
+                        <option class="h6 text-info text-center" value="0">Não foi achado nenhum aluno sem genero nesta
+                            turma!</option>
+                        {{/each}}
+                    </table>
+                    {{#if achado}}
+                    <div class="text-sm text-danger text-center mt-2">
+                        Antes de confirmar e salvar certifica-se que atribuio correctamente o genero de cada aluno!
+                    </div>
+                    <input type="hidden" name="idTurma" value="{{turma._id}}" id="">
+                    <button type="submit" class="btn btn-primary mt-1 text-center">Confirmar e salvar</button>
+                    {{else}}
+                    {{/if}}
+
+
+                </div>
+                <div class="modal-footer text-center">
+                    {{!-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Feichar</button>
+                    --}}
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+{{!-- confirmarMatricula --}}
+<form action="/admin/confirmarMatricula" method="post">
+    <div class="modal" tabindex="-1" data-bs-backdrop="static" id="confirmarMatricula">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="text-center">
+
+                    <h4 class="modal-title mytext-primary text-center"> Reconfirmação de Matriculas <span> Turma:
+                            {{turma.codigo}} - {{classe.designacao}} </span></h4>
+                    <span class="text-danger">Matricular na Classe/Turma:</span>
+                    <select name="novaClasse">
+                        <option value="">Selecionar</option>
+                        <option value="{{turma._id}}"> <span class="text-danger"> Reprovados </span> </option>
+                        {{#each turmas}}
+                        <option value="{{_id}}"> {{idClasse.designacao}} - {{codigo}} </option>
+                        {{else}}
+                        <div class="text-center">Nemhuma turma registrada</div>
+                        {{/each}}
+                        {{#if finalistas}}
+                        <option value="Concluido">Concluido</option>
+                        {{else}}{{/if}}
+                    </select>
+                </div>
+                <hr>
+                <div class="modal-body ms-5">
+                    <div class="row">
+                        <div class="col-8">
+
+
+                            <table class="table-bordered">
+
+
+                                <tr class="text-center">
+                                    <td>N/O</td>
+                                    <td>Nome</td>
+                                    <td class="px-2">Nº Bilhete de Identidade</td>
+                                    <td class="px-2">Confirmado</td>
+                                </tr>
+                                {{#each alunos}}
+                                <tr>
+
+                                    <td class="text-center"> {{numOrdem}} </td>
+                                    {{#if matriculado}} 
+                                    
+                                    {{#if suspeito}} <td class="text-warning">{{nome}}</td> {{else}} <td class="">{{nome}}</td> {{/if}}
+                                    
+                                    {{else}}
+
+                                    <td class=" text-danger">{{nome}}</td>
+                                    {{/if}}
+                                    <td class="text-center">
+                                        {{#if matriculado}}
+                                        {{numBI}}
+                                        <input type="hidden" name="numBI" value="{{numBI}}" id="">
+                                        {{else}}
+                                        <input type="text" name="numBI" id="">
+                                        {{/if}}
+                                    </td>
+                                    <td class="text-center">
+                                        {{#if matriculado}}
+                                        {{#if suspeito}}
+                                        <select name="confirmado" id="">
+                                            <option value="">---</option>
+                                            <option value="Confirmado"><span
+                                                    class="text-success bg-success">Matriculado</span></option>
+                                        </select>
+                                        {{else}}
+                                        {{!-- <span class="text-success">Matriculado</span> --}}
+                                        <select name="confirmado" id="">
+                                            <option value="Matriculado">Matriculado</option>
+                                        </select>
+                                        {{/if}}
+                                        {{else}}
+                                        <select name="confirmado" id="">
+                                            <option value="">---</option>
+                                            <option value="Confirmado"><span
+                                                    class="text-success bg-success">Matriculado</span></option>
+                                        </select>
+                                        {{/if}}
+                                    </td>
+                                </tr>
+
+
+                                {{else}}
+                                <option class="h6 text-info text-center" value="0">Não foi achado nenhum aluno!</option>
+                                {{/each}}
+                            </table>
+                        </div>
+                        <div class="col-3">
+                            <div class="h3 text-center mark text-danger">Atenção!</div>
+                            <div class="lead text-justify">
+                                <span class="text-danger text-sm fw-bold">Começa com as 12ª Classe</span><br>
+                                Faça primeiro a reconfirmaçáo dos alunos aprovados de cada turma, selecionando <span
+                                    class="text-sm fw-bold">confirmado</span> na última coluna aos nomes correspondentes
+                                dos que reconfirmaram a matrícula.
+                                <br>
+                                <p class="my-1 text-success text-sm fw-bold">Aos alunos que terminaram a formação
+                                    seleciona a turma "Concluido"</p>
+                                Depois de certificar que todos alunos aprovados foram matriculados na nova classe, faça
+                                a reconfirmação dos reprovados.
+                                <hr>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-2">
+
+                        <input type="hidden" name="idTurma" value="{{turma._id}}" id="">
+                        <button type="submit" class="btn btn-primary mt-1 text-center">Confirmar e salvar</button>
+                    </div>
+
+
+
+
+                </div>
+                <div class="modal-footer text-center">
+                    {{!-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Feichar</button>
+                    --}}
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+{{!-- confirmarMatricula / Transferir* --}}
+<form action="/admin/confirmarMatricula" method="post">
+    <div class="modal" tabindex="-1" data-bs-backdrop="static" id="transfConfirmarMatricula">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="text-center">
+
+                    <h4 class="modal-title mytext-primary text-center"> Reconfirmação de Matriculas <span> Turma:
+                            {{turma.codigo}} - {{classe.designacao}} </span></h4>
+                    <span class="text-primary">Transferir para Classe/Turma:</span>
+                    <select name="novaClasse">
+                        <option value="">Selecionar</option>
+                        {{#each todasTurmas}}
+                        <option value="{{_id}}"> {{idClasse.designacao}} - {{codigo}} </option>
+                        {{else}}
+                        <div class="text-center">Nemhuma turma registrada</div>
+                        {{/each}}
+                        {{#if finalistas}}
+                        <option value="Concluido">Concluido</option>
+                        {{else}}{{/if}}
+                    </select>
+                </div>
+                <hr>
+                <div class="modal-body ms-5">
+                    <div class="row">
+                        <div class="mx-5">
+
+
+                            <table class="table-bordered">
+
+
+                                <tr class="text-center">
+                                    <td>N/O</td>
+                                    <td>Nome</td>
+                                    <td class="px-2">Nº Bilhete de Identidade</td>
+                                    <td class="px-2">Transferencia</td>
+                                </tr>
+                                {{#each alunos}}
+                                <tr>
+
+                                    <td class="text-center"> {{numOrdem}} </td>
+                                    {{#if matriculado}} 
+                                    
+                                    {{#if suspeito}} <td class="text-warning">{{nome}}</td> {{else}} <td class="">{{nome}}</td> {{/if}}
+                                    
+                                    {{else}}
+
+                                    <td class=" text-danger">{{nome}}</td>
+                                    {{/if}}
+                                    <td class="text-center">
+                                        {{#if matriculado}}
+                                        {{numBI}}
+                                        <input type="hidden" name="numBI" value="{{numBI}}" id="">
+                                        {{else}}
+                                        <input type="text" name="numBI" id="">
+                                        {{/if}}
+                                    </td>
+                                    <td class="text-center">
+                                        {{#if matriculado}}
+                                        <select name="confirmado" id="">
+                                            <option value="">---</option>
+                                            <option value="Confirmado"><span
+                                                    class="text-success bg-success">Tranferir</span></option>
+                                        </select>
+                                        
+                                        {{else}}
+                                        <select name="confirmado" id="">
+                                            <option value="N/Matriculado"><span
+                                                    class="text-danger">N/Reconfirmado</span></option>
+                                        </select>
+                                        {{/if}}
+                                    </td>
+                                </tr>
+
+
+                                {{else}}
+                                <option class="h6 text-info text-center" value="0">Não foi achado nenhum aluno!</option>
+                                {{/each}}
+                            </table>
+                        </div>
+                       {{!--  <div class="col-3">
+                            <div class="h3 text-center mark text-danger">Atenção!</div>
+                            <div class="lead text-justify">
+                                <span class="text-danger text-sm fw-bold">Começa com as 12ª Classe</span><br>
+                                Faça primeiro a reconfirmaçáo dos alunos aprovados de cada turma, selecionando <span
+                                    class="text-sm fw-bold">confirmado</span> na última coluna aos nomes correspondentes
+                                dos que reconfirmaram a matrícula.
+                                <br>
+                                <p class="my-1 text-success text-sm fw-bold">Aos alunos que terminaram a formação
+                                    seleciona a turma "Concluido"</p>
+                                Depois de certificar que todos alunos aprovados foram matriculados na nova classe, faça
+                                a reconfirmação dos reprovados.
+                                <hr>
+                            </div>
+                        </div> --}}
+                    </div>
+                    <div class="text-center mt-2">
+
+                        <input type="hidden" name="idTurma" value="{{turma._id}}" id="">
+                        <button type="submit" class="btn btn-primary mt-1 text-center">Confirmar e salvar</button>
+                    </div>
+
+
+
+
+                </div>
+                <div class="modal-footer text-center">
+                    {{!-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Feichar</button>
+                    --}}
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+{{!-- transferirAluno --}}
+<form action="/turmas/transferirAluno" method="post">
+    <div class="modal" tabindex="-1" data-bs-backdrop="static" id="transferirAluno">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header h4">
+                    Transferência de aluno
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="text-center px-5 input-box2 ">
+
+                    <h4 class="modal-title mytext-primary text-center"></h4> <span> Turma:
+                        {{turma.codigo}} - {{classe.designacao}} </span></h4>
+                    <hr>
+                    <div class="text-center"> <span class="text-danger">*</span>
+
+
+                        <select name="tipoTransferencia">
+                            <option value="">Seleciona o tipo de Transferencia</option>
+                            <option value="interna">Transferencia interna</option>
+                            <option value="externa">Transferencia externa</option>
+                        </select>
+                        <br>
+                    </div>
+
+                    <div class="col-10 offset-1">
+
+                        <span class="text-danger">*</span>
+                        <select name="idAluno">
+                            <option value="">Seleciona o Aluno</option>
+                            {{#each alunos}}
+                            <option value="{{_id}}"> {{nome}} </option>
+                            {{else}}
+                            <div class="text-center"> Sem alunos nesta turma</div>
+                            {{/each}}
+                        </select>
+                    </div>
+                    <br>
+
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <div>Transferencia Interna</div>
+
+                            <select name="idNovaClasse">
+                                <option value="">Seleciona a Turma e Classe</option>
+                                {{#each todasTurmas}}
+                                <option value="{{_id}}"> {{idClasse.designacao}} - {{codigo}} </option>
+                                {{else}}
+                                <div class="text-center">Nemhuma turma registrada</div>
+                                {{/each}}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <div>Transferencia Externa</div>
+                            <input type="text" name="nomeEscola"
+                                placeholder="Escreva o nome da Escola onde vai o(a) aluno(a)" id="">
+
+                        </div>
+                    </div>
+                </div>
+                <hr>
+
+                <div class="modal-footer text-center">
+                    <input type="hidden" name="idTurma" value="{{turma._id}}">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Feichar</button>
+                    <button type="submit" class="btn btn-success" data-bs-dismiss="modal">Transferir</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+{{!-- incluirAluno --}}
+<form action="/turmas/transferirAluno" method="post">
+    <div class="modal modal-lg" tabindex="-1" data-bs-backdrop="static" id="incluirAluno">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header h4">
+                    Incluir aluno nesta Turma
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="text-center px-5 input-box2 ">
+
+                    <h4 class="modal-title mytext-primary text-center"></h4> <span> Turma:
+                        {{turma.codigo}} - {{classe.designacao}} </span></h4>
+                    <hr>
+
+                    <div class="col-10 offset-1">
+
+                        <span class="text-danger">*</span>
+                        <select name="idAluno">
+                            <option value="">Seleciona o Aluno</option>
+                            {{#each tdAlunosGeral}}
+                            <option value="{{_id}}"> {{nome}} </option>
+                            {{else}}
+                            <div class="text-center"> Sem alunos nesta turma</div>
+                            {{/each}}
+                        </select>
+                    </div>
+                    <br>
+
+                    
+                        <input type="hidden" name="idNovaClasse" value="{{turma._id}}" id="">
+                    
+                </div>
+                <hr>
+
+                <div class="modal-footer text-center">
+                    <input type="hidden" name="idTurma" value="{{turma._id}}">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Feichar</button>
+                    <button type="submit" class="btn btn-success" data-bs-dismiss="modal">Incluir++</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+
+<script src="assets/bootstrap.bundle.min.js" class="img-fluid"></script>
+<script>
+    function matricular() {
+
+        let el = document.getElementById('matricular');
+        let minha_modal = new bootstrap.Modal(el);
+        minha_modal.show();
+    }
+
+    function addAluno() {
+
+        let el = document.getElementById('addAluno');
+        let minha_modal = new bootstrap.Modal(el);
+        minha_modal.show();
+    }
+    function addProfessor() {
+
+        let el = document.getElementById('addProfessor');
+        let minha_modal = new bootstrap.Modal(el);
+        minha_modal.show();
+    }
+    function eliminarTurma() {
+
+        let el = document.getElementById('eliminarTurma');
+        let minha_modal = new bootstrap.Modal(el);
+        minha_modal.show();
+    }
+
+    function editarTurma() {
+
+        let el = document.getElementById('editarTurma');
+        let minha_modal = new bootstrap.Modal(el);
+        minha_modal.show();
+    }
+
+    function atribGenero() {
+        let el = document.getElementById('atribGenero');
+        let minha_modal = new bootstrap.Modal(el);
+        minha_modal.show();
+    }
+
+    function confirmarMatricula() {
+        let el = document.getElementById('confirmarMatricula');
+        let minha_modal = new bootstrap.Modal(el);
+        minha_modal.show();
+    }
+
+    function transfConfirmarMatricula() {
+        let el = document.getElementById('transfConfirmarMatricula');
+        let minha_modal = new bootstrap.Modal(el);
+        minha_modal.show();
+    }
+
+    function transferirAluno() {
+        let el = document.getElementById('transferirAluno');
+        let minha_modal = new bootstrap.Modal(el);
+        minha_modal.show();
+    }
+
+    function incluirAluno() {
+        let el = document.getElementById('incluirAluno');
+        let minha_modal = new bootstrap.Modal(el);
+        minha_modal.show();
+    }
+
+</script>

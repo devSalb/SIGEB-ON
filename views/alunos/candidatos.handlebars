@@ -1,0 +1,307 @@
+<section>
+
+    <div class="row">
+        <div class="col-6">
+            <h1>Lista de Candidatos</h1>
+
+        </div>
+        {{#if curso}}
+
+        <div class="col-5 text-end lead text-italic"> {{curso.descricao}} </div>
+        {{else}}
+        <div class="col-5 text-end lead text-italic"> <a href="/candidatos/solicitacoes" class="btn"> Solicitações:(
+                <span class="text-danger">{{solcitCandidatura.length}}</span> ) </a> </div>
+        {{/if}}
+    </div>
+    <hr>
+    {{!-- <div class="header-listGeralCand">
+        <hr>
+
+    </div> --}}
+    <div class="row">
+        <div class="col-8">
+
+
+            {{!-- <div class="input-box-filtro">
+
+                <label for="pesqNome">Pesquisa: </label>
+                <input type="text" name="pesqNome" placeholder="Digite o nome ou nº BI" class="mr-4">
+
+                <label for="filtro" class="ml-4">Filtro por curso: </label>
+                <select name="filtroCurso" class="mr-4">
+                    <option value="selecionar">Selecionar</option>
+                    <option value="fb">Fíisicas Biológicas</option>
+                    <option value="ecj">Economica Juridicas</option>
+                    <option value="selecionar">Selecionar</option>
+                </select>
+
+                <label for="idade" class="ml-4">Filtro por idade: </label>
+                <select name="idade" class="mr-4">
+                    <option value="15">15</option>
+                    <option value="15">16</option>
+                    <option value="15">17</option>
+                    <option value="15">18</option>
+                    <option value="15">19</option>
+                </select>
+
+            </div> --}}
+            <a href="/candidatos/verListaPorCurso/{{idCursoCH}}" class="btn btn-sm btn-secondary">Ver CH</a>
+            <a href="/candidatos/verListaPorCurso/{{idCursoCFB}}" class="btn btn-sm btn-secondary">Ver CFB</a>
+            <a href="/candidatos/verListaPorCurso/{{idCursoCEJ}}" class="btn btn-sm btn-secondary">Ver CEJ</a>
+        </div>
+        <div class="col-4 text-end">
+            {{#if definicoes.autorizarAdmissaoCandidato}}
+            {{#if vagasDisponivel}}
+            <button onclick="admissaoCandidaturas()" class="btn btn-sm mybtn-primary">Admissão de Candidatos</button>
+            {{else}}
+            <span class="mark text-center">Sem Vagas! </span>
+            {{/if}}{{!-- vagasDisponivel --}}
+            {{else}}{{/if}}
+            <button class="btn btn-sm btn-primary" onclick="adicionarCandidato()">Adicionar
+                candidato</button>
+        </div>
+    </div>
+    <hr>
+
+    <ul class="list-group list-group-numbered">
+        <div class="container">
+            <li class="list-group-item bg-dark text-light">
+                <div class="row ">
+                    <div class="col-1 h4">N/O</div>
+                    <div class="col-3 h4">Nome completo</div>
+                    <div class="col-1 h4">Idade</div>
+                    <div class="col-3 h4">Curso</div>
+                    <div class="col-1 h4">Média</div>
+                    <div class="col-1 h4 text-start">Cituação</div>
+                    <div class="col-1 h4"></div>
+                </div>
+            </li>
+        </div>
+    </ul>
+
+    <ol class="list-group list-group-numbered">
+        <div class="container">
+
+            {{#each candidatosInscrito}}
+            <form action="/candidatos/admitir" method="post">
+                <li class="list-group-item list-group-item-action">
+                    <div class="row">
+                        <div class="col-1"> {{numOrdem}}. </div>
+                        <div class="col-3">
+                            {{nome}}
+                        </div>
+                        <div class="col-1"> {{idade}} anos </div>
+                        <div class="col-3">{{curso}}</div>
+                        {{#if negativa}}
+                        <div class="col-1 fw-bold text-center text-danger">{{media}}</div>
+                        {{else}}
+                        <div class="col-1 fw-bold text-center myText-primary">{{media}}</div>
+                        {{/if}}
+                        {{#if admitido}}
+                        <div class="col-1 text-success" id="estado">{{estado}}</div>
+                        {{else}}
+                        {{#if naoAdmitido}}
+                        <div class="col-1 text-danger" id="estado">{{estado}}</div>
+                        {{else}}
+                        {{#if admitido}}
+                        <div class="col-1 text-primary" id="estado">{{estado}}</div>
+                        {{else}}
+                        <div class="col-1" id="estado">{{estado}}</div>
+                        {{/if}}
+                        {{/if}}
+                        {{/if}}
+                        <input type="hidden" name="id" value="{{_id}}">
+                        <div class="col-2 text-end">
+                            <a href="/candidatos/detalhes/{{_id}}" class=" btn btn-sm btn-secondary">Detalhes</a>
+                            {{#if admitirAdm}}
+                            <button type="submit" class="btn btn-success btn-sm">Admitir</button>
+                            {{else}}
+                            {{/if}}
+                            {{!-- <a href="/alunos/matricular/{{_id}}" class="btn btn-sm btn-warning">Matricular</a>
+                            --}}
+                        </div>
+                    </div>
+                </li>
+            </form>
+
+            {{else}}
+        </div>
+        <div class="h3 p-3 text-center">Nenhum candidato registrado</div>
+        <hr>
+        {{/each}}
+    </ol>
+    {{#if curso}}
+    <hr>
+    <div class="row">
+        <div class="col-6">
+
+            <a href="/homeCoordenacao/{{idCoord}}" class="btn btn-secondary mt-2 mr-4 ml-4 btn-sm">
+                < Voltar </a>
+        </div>
+        <div class="col-6 text-end">
+            {{#if definicoes.autorizarAdmissaoCandidato}}
+            {{#if vagasDisponivel}}
+            <button onclick="admissaoCandidaturas()" class="btn btn-sm mybtn-primary">Admissão de Candidatos</button>
+            {{else}}
+            <span class="mark text-center px-2">Sem Vagas! </span>
+            {{/if}}{{!-- vagasDisponivel --}}
+            {{else}}{{/if}}
+        </div>
+    </div>
+    {{else}}
+    <div class="text-center">
+       {{!--  <a href="/candidatos/actualizarNomes">Actualizar Nomes</a> --}}
+        <a href="/candidatos/add" class="btn btn-secondary mt-2 mr-4 ml-4 btn-sm">Adicionar candidato</a>
+        <a href="#" class="btn btn-secondary mt-2 ml-4 mr-4 btn-sm">Imprimir lista</a>
+    </div>
+    {{/if}}
+</section>
+{{!-- {{#if candConsulta}} --}}
+
+<!-- Modal2 -->
+
+<div class="modal" tabindex="-1" id="minha2" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-5">
+            <div class="modal-header">
+                <h5 class="modal-title text-success">Resultado</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="p-3">
+
+                <h4>{{candConsulta.nome}}</h4>
+                <div class="mt-1 lead"><label class="h5" for="">BI: </label> {{candConsulta.numBI}}</div>
+                <div class="mt-1 lead"><label class="h5" for="">Idade: </label> {{candConsulta.idade}}</div>
+                <div class="mt-1 lead"><label class="h5" for="">Curso: </label> {{candConsulta.curso}}</div>
+                <div class="mt-1 p-1 text-center bg-info text-light h4"> {{candConsulta.estado}}</div>
+            </div>
+
+            <div class="modal-footer">
+                <a href="/candidatos"><button type="button" class="btn btn-secondary"
+                        data-bs-dismiss="modal">Feichar</button></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{!-- {{else}}
+
+{{/if}} --}}
+
+
+<!-- Modal Adicionar Candidato -->
+
+<div class="modal" tabindex="-1" data-bs-backdrop="static" id="adicionarCandidato">
+    <div class="modal-dialog modal-dialog-centered">
+        <form action="/homeCoordenacao/adicionarCandidato" method="post">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title h3">Adicionar candidato</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center lead mb-1">Informe a quantidade</div>
+                    <div class="text-center text-input"><input type="number" name="quantidade" value="1" min="1"
+                            max="50" class="text-center"></div>
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <input type="hidden" name="idCurso" value="{{curso._id}}">
+                    <input type="hidden" name="idCoord" value="{{idCoord}}">
+                    <button type="submit" class="btn btn-primary">Continuar</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Admissão de Candidatos -->
+<div class="modal" tabindex="-1" data-bs-backdrop="static" id="admissaoCandidaturas">
+    <div class="modal-dialog modal-dialog-centered">
+        <form action="/homeCoordenacao/admissaoCandidaturas" method="post">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title h3 mx-3">Admissão de Candidatos</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body input-box mb-0">
+                    <div class="text-center lead mb-1"> <label for="">Critério de Admissão <span
+                                class="text-danger">*</span>:</label> </div>
+                    <select name="criterioAdmissao" class="text-center fw-bold myText-primary">
+                        <option value="">---</option>
+                        <option value="mediaFinal">Média final</option>
+                        <option value="porIdade">Por idade</option>
+                    </select>
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <label for="idadeMinima" class="text-center">Idade mínima:</label><br>
+                            <input type="number" name="idadeMinima" min="14" max="70"
+                                title="Preencher se o Critério for por idade..." class="text-center text-sm text-primary">
+                        </div>
+                        <div class="col-6">
+                            <label for="idadeMaxima" class="text-center">Idade máxima:</label>
+                            <input type="number" name="idadeMaxima" min="14" max="70" title="Preencher se o Critério for por idade..."
+                                 class="text-center text-sm text-primary">
+                        </div>
+                    </div>
+
+
+                    <hr class="bg-primary text-primary">
+                    <label for="qtAdmitirRegular" class="text-center ">Quantos Regular a Admitir <span
+                            class="text-danger">*</span>:</label>
+                    <input type="number" name="qtAdmitirRegular" min="0" max="{{vagasRegular}}" class="text-center lead" required>
+
+                    <label for="qtAdmitirAdultos" class="text-center ">Quantos Adultos a Admitir <span
+                            class="text-danger">*</span>:</label>
+                    <input type="number" name="qtAdmitirAdultos" min="0" max="{{vagasAdultos}}" class="text-center lead" required>
+
+                <div class="text-center text-sm mb-0">
+                    <label >Vagas disponíveis </label><br>
+                    <span>Regular: </span> <span class="text-info"> {{vagasRegular}} </span>; &shy;
+                    <span>Adultos: </span> <span class="text-info"> {{vagasAdultos}} </span>
+                </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <input type="hidden" name="idCurso" value="{{curso._id}}">
+                    <input type="hidden" name="idCoord" value="{{idCoord}}">
+                    <button type="submit" class="btn btn-primary">Continuar</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+{{!-- Scrypts --}}
+<script src="assets/bootstrap.bundle.min.js" class="img-fluid"></script>
+<script>
+    /*
+        function exibir() {
+            console.log('Mostrae todos: ')
+            let el = document.getElementById('minha2');
+            let minha_modal = new bootstrap.Modal(el);
+            minha_modal.show();
+        }
+        function mudEstado() {
+            let el = document.getElementById('estado');
+            let meu_estado = new bootstrap.Modal(el);
+            meu_estado = 
+            }
+    */
+    function adicionarCandidato() {
+        let el = document.getElementById('adicionarCandidato');
+        let minha_modal = new bootstrap.Modal(el);
+        minha_modal.show();
+    }
+
+    function admissaoCandidaturas() {
+        let el = document.getElementById('admissaoCandidaturas');
+        let minha_modal = new bootstrap.Modal(el);
+        minha_modal.show();
+    }
+
+</script>

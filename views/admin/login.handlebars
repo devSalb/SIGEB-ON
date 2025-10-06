@@ -1,0 +1,26 @@
+<div class="container">
+    <div class="row">
+        <div class="col-6 mybox offset-3 card p-5 mt-4">
+                <h6 class="text-center fw-bold" >Login</h6>
+            <hr>
+            <h1 class="text-center mybox fw-bold mybg-warning">S I G E B </h1>
+            {{#if error}}
+            <div class="alert alert-danger">{{error}}</div>
+            {{else}}
+            {{/if}}
+            <hr>
+            <div class="card p-3">
+                <h3 class="text-center" ></h3>
+                <div class="card-body">
+                    <form action="/user/login" method="post">
+                        <input type="text" name="username" placeholder="Usuário" class="form-control" aria-placeholder="Usuário" required>
+                        <input type="password" name="senha" placeholder="Senha" class=" mt-2 form-control" aria-placeholder="Senha" required>
+
+                        <button type="submit" class="btn mybtn-primary mt-2 form-control ">Logar</button>
+                    </form>
+                </div>
+            </div>
+            <div class="text-center"><span class="text-italic" >Liceu 290 - Rei Ndunduma do Cuito/Bié </span></div>
+        </div>
+    </div>
+</div>

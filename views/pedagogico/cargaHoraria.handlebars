@@ -1,0 +1,33 @@
+<div class="text-center">
+
+<h1>C A R G A &shy; &shy;   H O R Á R I A - ANO</h1>
+</div>
+<hr>
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr class="fw-bold bg-light text-center">
+            <td>NOME</td>
+            <td>DISCIPLINA</td>
+            <td>CLASSE/TURMA</td>
+            <td>NºT</td>
+            <td>T. LECT</td>
+            <td>FUNÇÃO</td>
+            <td></td>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each professores}}
+        <tr>
+            <td> {{nome}} </td>
+            <td> {{disciplina}} </td>
+            <td> {{#each turmasAtrib}} {{turma}}, {{else}} {{/each}} </td>
+            <td> {{disciplina}} </td>
+            <td class="text-center" > {{numTurmas}} </td>
+            <td> {{funcao}} </td>
+            <td class="text-center" > <a href="/professor/minipautasCadPAdmin/{{_id}}" class="btn btn-sm mybtn-dark text-info">Minipautas</a> </td>
+
+        </tr>
+        {{else}}
+        {{/each}}
+    </tbody>
+</table>

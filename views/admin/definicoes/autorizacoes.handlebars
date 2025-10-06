@@ -1,0 +1,152 @@
+<h1 class="text-danger mark text-center">DEFINIÇÕES DO SISTEMA</h1>
+<hr>
+<div class="text-center lead">Autorizações</div>
+
+<div class="conteiner">
+  <div class="row">
+    <div class="col-4 text-dark menu-item3 text-center p-1 h5   mx-1 ms-4 "><a href="#" onclick="autorizarMatricula()"
+        class="">Matrículas e Reconfirmações</a></div>
+    <div class="col-3 text-dark  text-center p-1 h5  mx-2 "><a href="pedagogico/#" class="text-light"></a></div>
+    <div class="col-4 text-dark menu-item3 text-center p-1 h5  mx-1 "><a href="#" onclick="autorizarAdmissaoCandidato()"
+        class="">Admissão de Candidatos</a></div>
+  </div>
+
+</div>
+<hr>
+
+
+<!-- Modal autorizarMatricula -->
+<div class="modal" tabindex="-1" data-bs-backdrop="static" id="autorizarMatricula">
+  <div class="modal-dialog modal-dialog-centered">
+    <form action="/definicoes/autorizar" method="post">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title bg-primary p-2 text-center fw-bold text-light"> Autorizar Matriculas </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body input-box-filtro">
+        </div>
+        <div class="modal-body">
+          {{#if definicoes.abrirReconfirmacao}}
+          <p class="text-danger">Esta função desactivará o botão de realizar a matrícula e a reconfirmação. Só os
+            fumcionários permitidos terão acesso a esta funcionalidade.</p>
+          <p>Se deseja activar, clica em "Desactivar Autorização"</p>
+          {{else}}
+          <p>Esta função activará o botão de realizar a matrícula e a reconfirmação. Só os fumcionários permitidos terão
+            acesso a esta funcionalidade.</p>
+          <p>Se deseja activar, clica em "Autorizar"</p>
+          {{/if}}
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <input type="hidden" name="autorizacao" value="Matrículas">
+          {{#if definicoes.abrirReconfirmacao}}
+          <button type="submit" class="btn btn-danger">Desactivar Autorização</button>
+          {{else}}
+          <button type="submit" class="btn btn-primary">Autorizar</button>
+          {{/if}}
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal autorizarAdmissaoCandidato -->
+<div class="modal" tabindex="-1" data-bs-backdrop="static" id="autorizarAdmissaoCandidato">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <form action="/definicoes/autorizar" method="post">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title bg-primary p-2 mx-3 text-center fw-bold text-light"> Autorizar Admissão de Candidatos
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body input-box-filtro">
+        </div>
+        <div class="modal-body">
+          {{#if definicoes.autorizarAdmissaoCandidato}}
+          <p class="text-danger">Esta função desactivará o botão que permite os Coordenadores admitirem os candidatos
+            inscritos. Só os fumcionários permitidos terão acesso a esta funcionalidade.</p>
+          <p>Se deseja continuar, clica em "Desactivar Autorização"</p>
+          {{#each cursos}}
+          <input type="hidden" name="vagaRegular" min="0" value="0" class="lg-input-10">
+          <input type="hidden" name="vagaAdulto" min="0" value="0" class="lg-input-10">
+          {{else}}
+          {{/each}}
+
+          {{else}}
+          <p>Esta função activará o botão que permite aos Coordenadores de curso admitir candidatos inscritos. Só os
+            fumcionários permitidos terão acesso a esta funcionalidade.</p>
+          <p>Se deseja activar, define as vagas por cada curso e clica em "Autorizar"</p>
+
+          <table class="table">
+            <thead>
+              <tr class="fw-bold text-primary opacity-50 text-italic">
+                <td>Cursos</td>
+                <td>Nº Vagas Regular</td>
+                <td>Nº Vagas Adultos</td>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each cursos}}
+              <tr>
+                <td> {{descricao}} </td>
+                <td class="text-center"> <input type="number" name="vagaRegular" min="0" value="0" class="lg-input-10">
+                </td>
+                <td class="text-center"> <input type="number" name="vagaAdulto" min="0" value="0" class="lg-input-10">
+                </td>
+              </tr>
+              {{else}}
+              <div class="text-center">Nenhum Curso cadastrado</div>
+              {{/each}}
+            </tbody>
+
+          </table>
+          {{/if}}
+
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <input type="hidden" name="autorizacao" value="Admissão de Candidato">
+          {{#if definicoes.autorizarAdmissaoCandidato}}
+          <button type="submit" class="btn btn-danger">Desactivar Autorização</button>
+          {{else}}
+          <button type="submit" class="btn btn-primary">Autorizar</button>
+          {{/if}}
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="assets/bootstrap.bundle.min.js" class="img-fluid"></script>
+<script>
+  function atribuirCargo() {
+    let el = document.getElementById('atribuirCargo');
+    let minha_modal = new bootstrap.Modal(el);
+    minha_modal.show();
+  }
+
+  function autorizarMatricula() {
+    let el = document.getElementById('autorizarMatricula');
+    let minha_modal = new bootstrap.Modal(el);
+    minha_modal.show();
+  }
+
+  function autorizarAdmissaoCandidato() {
+    let el = document.getElementById('autorizarAdmissaoCandidato');
+    let minha_modal = new bootstrap.Modal(el);
+    minha_modal.show();
+  }
+
+  function removerCargo() {
+    let el = document.getElementById('removerCargo');
+    let minha_modal = new bootstrap.Modal(el);
+    minha_modal.show();
+  }
+
+
+
+</script>

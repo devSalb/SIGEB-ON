@@ -1,0 +1,422 @@
+<div class="row">
+    <div class="col-9">
+        <h2 class="text-secondary bg-light p-1 ">FICHA ESCOLAR</h2>
+    </div>
+    <div class="col-3 text-end">
+        <h2 class="mark text-center">Perfil</h2>
+    </div>
+</div>
+<hr>
+<div class="container">
+    <div class="row">
+
+        <div class="col-3 mx-0 px-0">
+            <div class="card mx-0 px-0">
+                <div class="card-body mx-0">
+                    {{#if aluno.foto}}
+                    <img src="/uploads/{{aluno.foto}}" class="fotoAluno" alt="">
+                    {{else}}
+                    <img src="/img/logcand.jpg" class="fotoAluno" alt="">
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+        {{!-- DADOS PESSOAIS --}}
+        <div class="col-6 mx-0">
+            <h6 class="bg-secondary p-2 text-light mx-0">
+                DADOS PESSOAL
+            </h6>
+            <div class="h4 p-1 text-primary bg-light">
+
+                {{aluno.nome}}
+                {{#if nivelPrivilegio01}} <a href="#" class="btn btn-sm btn-primary "
+                    onclick="alterarNome()">Alterar</a>{{else}}{{/if}}
+
+            </div>
+            <p class="m-1"> <span class="my-0 py-0">{{aluno.classe}}</span> </p>
+            <p class="m-1"><span>Turma: </span> <span class="">{{turma.codigo}}</span> </p>
+            <p class="m-1"><span class="">Curso:</span> <span class="">{{aluno.curso}}</span> </p>
+            <p class="m-1 bg-light p-1"><span>BI nº:</span> <span class=" my-0 py-0">{{aluno.numBI}}</span> </p>
+            <p class="m-1"><span>Idade:</span> <span class="my-0 py-0">{{aluno.idade}} anos</span> </p>
+            <p class="m-1"><span>Período: </span> <span class="">{{turma.periodo}}</span> </p>
+            <p class="m-1"><span></span>Morada: <span class="">{{aluno.morada}}</span> </p>
+            <p class="m-1"><span></span>Contacto: <span class="">{{aluno.contacto}}</span> </p>
+            <button class="btn btn-primary btn-sm">Editar</button>
+        </div>
+
+
+
+        {{!-- DADOS DE USUÁRIO --}}
+        <div class="col-3">
+            <h6 class="bg-secondary p-2 text-light mx-0">
+                DADOS DE USUÁRIO
+            </h6>
+            <p class="my-1"><span>Username: </span> <input type="text" name="" value="{{usuario.username}}" disabled>
+            </p>
+            <p class="my-1"><span>Senha: </span></p> <input type="password" name="" value="{{usuario.senha}}"
+                class="my-0" disabled>
+
+            <div class="menu-item h4  text-center bg-primary opacity-50  p-1 mt-3"><a class=" text-light"
+                    href="/alunos/menu/{{aluno._id}}">Menu</a></div>
+
+            {{!--
+            <p class="mt-4 bg-light text-center"><span class="h6 btn text-danger">Configurações avançadas</span></p>
+            <a href="#"> <button class="btn btn-sm btn-primary mt-0"> Alterar curso do aluno </button> </a><br>
+            <a href="#"> <button class="btn btn-sm btn-dark mt-1"> Actualizar nº de BI do aluno </button> </a><br>
+            <a href="#"> <button class="btn btn-sm btn-danger mt-1"> Remover aluno </button> </a><br>
+            --}}
+        </div>
+    </div>
+    {{!-- DADOS DO ENCARREGADO DE EDUCAÇÃO --}}
+    <div class="row bg-light p-3">
+        <div class="h4 mt-3 bg-secondary p-1 text-center opacity-50 text-light">DADOS SOBRE O ENCARREGADO DE EDUCAÇÃO
+        </div>
+        <div class="col-5">
+
+            <p class="my-1"> <span>Nome do encarregado:</span> <span>{{aluno.nomeEncarregado}}</span></p>
+            <p class="my-1"> <span>Grau parentesco:</span> <span>{{alun}}</span></p>
+        </div>
+        <div class="col-4">
+            <p class="my-1"> <span>Profissão:</span> <span>{{aluno.proficao}}</span></p>
+            <p class="my-1"> <span>Contacto:</span> <span>{{aluno.contactoEncarregado}}</span></p>
+
+        </div>
+        <div class="col-3 p-3"><a href="#"><button class="btn btn-secondary btn-sm">Notificar encarregado via
+                    sms</button></a></div>
+    </div>
+    <div class="conteiner">
+
+        <div class="row mark">
+            <div class="h4 text-center p-1 mt-5 bg-light">NOTAS DE AVALIAÇÕES E PROVAS</div>
+        </div>
+        {{!-- <div class="col-12 text-end">
+            <div class="row">
+
+                <div class="col-1"></div>
+                <div class="col-3 text-center bg-light text-secondary">1º Trimestre</div>
+                <div class="col-3 text-center bg-info text-light ms-5">2º Trimestre</div>
+                <div class="col-3 text-center bg-secondary text-light mx-3">3º Trimestre</div>
+                <div class="col-1 text-center bg-dark text-light ms-0">CF</div>
+            </div>
+
+        </div> --}}
+    </div>
+    <table class="table table-bordered table-sm">
+        <thead class="table-dark">
+            <tr>
+                <td rowspan="2" class="p-3 text-center"><span class="mx-">DISCIPLINAS</span> </td>
+                <td colspan="7" class="col-3 text-center bg-light text-secondary">1º Trimestre</td>
+                <td colspan="7" class="col-3 text-center bg-info text-light ms-5">2º Trimestre</td>
+                <td colspan="7" class="col-3 text-center bg-secondary text-light mx-3">3º Trimestre</td>
+                <td colspan="3" class="col-1 text-center bg-dark text-light ms-0">CF</td>
+            </tr>
+            <tr>
+                <td class="myBg-secondary text-secondary">1ªAv</td>
+                <td class="myBg-secondary text-secondary">2ªAv</td>
+                <td class="myBg-secondary text-secondary">3ªAv</td>
+                <td class="myBg-secondary text-secondary">MAC</td>
+                <td class="myBg-secondary text-secondary">PP</td>
+                <td class="myBg-secondary text-secondary">PT1</td>
+                <td class="myBg-secondary text-secondary">MT1</td>
+
+                {{!-- 2º Trimwstre --}}
+                <td class="bg-info">1ªAv</td>
+                <td class="bg-info">2ªAv</td>
+                <td class="bg-info">3ªAv</td>
+                <td class="bg-info">MAC</td>
+                <td class="bg-info">PP</td>
+                <td class="bg-info">PT2</td>
+                <td class="bg-info">MT2</td>
+
+                {{!-- 3º Trimwstre --}}
+                <td class="bg-secondary">1ªAv</td>
+                <td class="bg-secondary">2ªAv</td>
+                <td class="bg-secondary">3ªAv</td>
+                <td class="bg-secondary">MAC</td>
+                <td class="bg-secondary">PP</td>
+                <td class="bg-secondary">PT3</td>
+                <td class="bg-secondary">MT3</td>
+
+
+                <td>MT</td>
+                <td>E</td>
+                <td>CF</td>
+                {{!-- {{#if nivelPrivilegio03}} <td></td>{{else}} {{/if}} --}}
+
+
+            </tr>
+        </thead>
+        {{#each notasDisciplina}}
+        <tbody>
+            <ol class="m-0 p-0">
+
+                <tr class="text-center">
+
+                    <td class="text-start"><span class="text-sm "> {{#if idMinipauta.nomeDisciplina}}
+                            {{idMinipauta.nomeDisciplina}} {{else}} <a href="/admin/eliminarNotasDisciplina/{{_id}}"
+                                class="text-center text-danger">Notas Excluidas</a> {{/if}} </span> </td>
+                    {{#if notas.negativaAv1T1}} <td class="text-danger"> {{notas.av1T1}} </td>{{else}}<td>
+                        {{notas.av1T1}} </td>{{/if}}
+                    {{#if notas.negativaAv2T1}} <td class="text-danger"> {{notas.av2T1}} </td>{{else}}<td>
+                        {{notas.av2T1}} </td>{{/if}}
+                    {{#if notas.negativaAv3T1}} <td class="text-danger"> {{notas.av3T1}} </td>{{else}}<td>
+                        {{notas.av3T1}} </td>{{/if}}
+                    {{#if notas.negativaMac1}} <td class="text-danger fw-bold bg-light"> {{notas.mac1}} </td>{{else}}<td
+                        class="fw-bold bg-light"> {{notas.mac1}} </td>{{/if}}
+                    {{#if notas.negativaPP1}} <td class="text-danger fw-bold bg-light"> {{notas.pp1}} </td>{{else}}<td
+                        class="fw-bold bg-light"> {{notas.pp1}} </td>{{/if}}
+                    {{#if notas.negativaPT1}} <td class="text-danger fw-bold bg-light"> {{notas.pt1}} </td>{{else}}<td
+                        class="fw-bold bg-light"> {{notas.pt1}} </td>{{/if}}
+                    {{#if notas.negativaMT1}} <td class="text-danger fw-bold myBg-secondary bg-light"> {{notas.mt1}}
+                    </td>{{else}}<td class="fw-bold myBg-secondary text-primary"> {{notas.mt1}} </td>{{/if}}
+
+                    {{!-- 2º Trimwstre - Falta alterar a cor das negativas --}}
+                    {{#if notas.negativaAv1T2}} <td class="text-danger"> {{notas.av1T2}} </td>{{else}}<td>
+                        {{notas.av1T2}} </td>{{/if}}
+                    {{#if notas.negativaAv2T2}} <td class="text-danger"> {{notas.av2T2}} </td>{{else}}<td>
+                        {{notas.av2T2}} </td>{{/if}}
+                    {{#if notas.negativaAv3T2}} <td class="text-danger"> {{notas.av3T2}} </td>{{else}}<td>
+                        {{notas.av3T2}} </td>{{/if}}
+                    {{#if notas.negativaMac2}} <td class="text-danger fw-bold bg-light"> {{notas.mac2}} </td>{{else}}<td
+                        class="fw-bold bg-light"> {{notas.mac2}} </td>{{/if}}
+                    {{#if notas.negativaPP2}} <td class="text-danger fw-bold bg-light"> {{notas.pp2}} </td>{{else}}<td
+                        class="fw-bold bg-light"> {{notas.pp2}} </td>{{/if}}
+                    {{#if notas.negativaPT2}} <td class="text-danger fw-bold bg-light"> {{notas.pt2}} </td>{{else}}<td
+                        class="fw-bold bg-light"> {{notas.pt2}} </td>{{/if}}
+                    {{#if notas.negativaMT2}} <td class="text-danger fw-bold mybg-info2"> {{notas.mt2}} </td>{{else}}<td
+                        class="fw-bold mybg-info2"> {{notas.mt2}} </td>{{/if}}
+
+                    {{!-- 3º Trimwstre --}}
+                    {{#if notas.negativaAv1T3}} <td class="text-danger"> {{notas.av1T3}} </td>{{else}}<td>
+                        {{notas.av1T3}} </td>{{/if}}
+                    {{#if notas.negativaAv2T3}} <td class="text-danger"> {{notas.av2T3}} </td>{{else}}<td>
+                        {{notas.av2T3}} </td>{{/if}}
+                    {{#if notas.negativaAv3T3}} <td class="text-danger"> {{notas.av3T3}} </td>{{else}}<td>
+                        {{notas.av3T3}} </td>{{/if}}
+                    {{#if notas.negativaMac3}} <td class="text-danger fw-bold bg-light"> {{notas.mac3}} </td>{{else}}<td
+                        class="fw-bold bg-light"> {{notas.mac3}} </td>{{/if}}
+                    {{#if notas.negativaPP3}} <td class="text-danger fw-bold bg-light"> {{notas.pp3}} </td>{{else}}<td
+                        class="fw-bold bg-light"> {{notas.pp3}} </td>{{/if}}
+                    {{#if notas.negativaPT3}} <td class="text-danger fw-bold bg-light"> {{notas.pt3}} </td>{{else}}<td
+                        class="fw-bold bg-light"> {{notas.pt3}} </td>{{/if}}
+                    {{#if notas.negativaMT3}} <td class="text-danger fw-bold bg-secondary"> {{notas.mt3}} </td>{{else}}
+                    <td class="fw-bold bg-secondary text-light"> {{notas.mt3}} </td>{{/if}}
+
+
+                    <td class="text-center text-primary fw-bold"> {{notas.medDosTrimestes}} </td>
+                    <td> {{notas.examePF}} </td>
+                    <td class="text-center fw-bold"> {{notas.cf}} </td>
+                    {{!-- <td class="">
+                        {{#if nivelPrivilegio03}}
+
+                        <form action="/pedagogico/deleteNotas" method="post">
+                            <input type="hidden" name="idNotas" value="{{_id}}">
+                            <input type="hidden" name="idAluno" value="{{aluno}}">
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor"
+                                    class="bi bi-trash" viewBox="0 0 16 16">
+                                    <path
+                                        d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z" />
+                                    <path
+                                        d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z" />
+                                </svg>
+                            </button>
+                        </form>
+                        {{else}}{{/if}}
+                    </td> --}}
+
+
+                </tr>
+            </ol>
+            {{else}}
+            <div class="h5 text-center p-2">Nenhuma nota foi lançada!</div>
+            {{/each}}
+            <tr class="bg-info text-center">
+                <td colspan="7">MEDIA DO Iº TRIMESTRE </td>
+                <td class="text-center fw-bold"> {{MediaDT1}} </td>
+                <td colspan="6">MEDIA DO IIº TRIMESTRE </td>
+                <td class="text-center fw-bold"> {{MediaDT2}} </td>
+                <td colspan="6">MEDIA DO IIIº TRIMESTRE </td>
+                <td class="text-center fw-bold"> {{MediaDT3}} </td>
+                <td colspan="2">MF </td>
+                <td class="text-center fw-bold"> {{MediaDT3}} </td>
+            </tr>
+        </tbody>
+    </table>
+    {{!-- F A L A T A S --}}
+    <div class="row mt-3">
+        <div class="row p-2 bg-light">
+            <div class="col-8 h4">FALTAS POR DISCIPLINA</div>
+            <div class="col-4 text-end">
+                <a href="/pedagogico/actualizarMedias/{{aluno._id}}" class="btn btn-sm btn-warning">Actualizar Médias</a>
+                {{#if nivelPrivilegio03}}
+                <a href="/pedagogico/editarNotas/{{aluno._id}}" class="btn btn-sm btn-secondary">Editar notas</a>
+                {{else}} {{/if}}
+            </div>
+
+        </div>
+        {{#each tdFaltas}}
+        <div class="col-3 ">
+            <div class="row fw-bold p-1 mx-2 bg-secondary"><span class="text-center text-light">{{disciplina}}</span>
+            </div>
+            <hr class="m-0 p-1">
+            <div class="row text-center"><span class="text-center">{{faltas.length}}</span></div>
+        </div>
+        {{else}}
+        {{/each}}
+    </div>
+</div>
+</div>
+
+{{!-- P A U T A F I N A L CONSELHADA--}}
+<div class="">
+    <div class="pe-3 lead text-sm mark ">
+        <div class="row">
+            <div class="col-6"><a href="/pedagogico/pautas">
+                    < Voltar</a>
+            </div>
+            <div class="col-6 text-end">Pauta Final</div>
+        </div>
+
+    </div>
+    <div class="logo text-center mt-3"><img src="/img/logor.png" alt=""></div>
+    <div class="text-center">
+        <p class="m-1">República de Angola</p>
+        <p class="m-1">Governo da Província do Bié</p>
+        <p class="m-1">Administração Municipal do Cuito</p>
+        <p class="fw-bold">LICEU REI NDUNDUMA DO CUITO</p>
+
+        <div class="h5 myText-primary2 fw-bold">{{curso.descricao}}</div>
+        <div class="h6 text-center myText-primary2"> <span class="text-dark fw-bold "> Ano Lectivo: </span> {{ano}}
+            &shy;&shy; {{aluno.classe}} &shy; &shy; &shy; &shy; &shy; &shy; <span class="text-dark fw-bold ">Turma:
+            </span> {{turma.codigo}} &shy; &shy; &shy; <span class="text-dark fw-bold ">Período: </span>
+            {{turma.periodo}} </div>
+        {{#if pauataFinalEmConselho}}
+        <div class="vermelhoVerde p-2 fw-bold">ESTA PAUTA FINAL ESTÁ EM CONSELHO DE NOTAS</div>
+        {{else}}
+        <div class="mt-3 lead fw-bold text-danger">PAUTA FINAL </div>
+        {{/if}}
+    </div>
+
+    {{#if pauataFinalEmConselho}}
+    <div class="row">
+        <div class="col-8 offset-2">
+            <div class="lead mark mx-5 text-center mybg-danger2">Caro estudante, a sua Pauta final está neste momento em
+                conselho de notas. <br>
+                Por favor, aguarde até ao final do dia para ver o seu resultado definitivo.
+                <p>Boa Sorte!</p>
+            </div>
+        </div>
+
+    </div>
+    {{else}}
+
+    <table class="table table-bordered table-sm tabText-size-8">
+        <thead class=" mybg-info">
+            <tr class="text-center">
+                <td class="fw-bold" rowspan="2">N/O</td>
+                <td class="lg-cab-nome fw-bold" rowspan="2">Nome Completo</td>
+                {{#each disciplinasOrdenadas}}
+                <td class=" px-4 fw-bold" colspan="4"> {{disciplina}} </td>
+                {{elese}}{{/each}}
+                <td class="py-2 fw-bold" rowspan="2">Obs</td>
+            </tr>
+            <tr class="fw-bold">
+                {{#each disciplinasOrdenadas}}
+                <td>MT1</td>
+                <td>MT2</td>
+                <td>MT3</td>
+                <td class="mybg-info">MF</td>
+                {{elese}}{{/each}}
+            </tr>
+        </thead>
+        <tbody>
+            <ol>
+
+                {{!-- {{#each dadosFinal.dadosPauta}} --}}
+
+                <tr>
+                    <td class="text-center">
+                        {{numOrdem}}
+                    </td>
+                    <td class="lg-cab-nome"> {{dadosFinal.nome}} </td>
+                    {{#each dadosFinal.notas}}
+                    {{#if negativa1}} <td class="text-center text-danger"> {{mt1}} </td> {{else}}<td
+                        class="text-center"> {{mt1}} </td>{{/if}}
+                    {{#if negativa2}} <td class="text-center text-danger"> {{mt2}} </td> {{else}}<td
+                        class="text-center"> {{mt2}} </td>{{/if}}
+                    {{#if negativa3}} <td class="text-center text-danger"> {{mt3}} </td> {{else}}<td
+                        class="text-center"> {{mt3}} </td>{{/if}}
+                    {{#if negativa4}} <td class="text-center text-danger mybg-info fw-bold"> {{mf}} </td> {{else}}<td
+                        class="text-center mybg-info fw-bold"> {{mf}} </td>{{/if}}
+                    {{else}}
+                    {{/each}}
+                    {{#if dadosFinal.naoApto}}<td class="text-danger fw-bold"> {{dadosFinal.estado}} </td>{{else}} <td
+                        class="fw-bold"> {{dadosFinal.estado}} </td> {{/if}}
+
+                </tr>
+                {{!-- {{else}} --}}
+                {{!-- {{/each}} --}}
+
+            </ol>
+        </tbody>
+    </table>
+    {{/if}}
+
+    <hr>
+    <div class="text-italic text-center">A Pauta final é gerada no final do ano Lectivo, depois do Conselho de notas.
+    </div>
+</div>
+{{!-- FIM PFF--}}
+
+
+{{!-- M O D A I S --}}
+
+<!-- Modal alterarNome-->
+
+<div class="modal" tabindex="-1" data-bs-backdrop="static" id="alterarNome">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Alterar nome</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="container">
+                <form action="/alunos/alterarNome" method="post">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="row text-center">
+                                <input type="text" name="nome" value="{{aluno.nome}}" id="" class="form-control"
+                                    required>
+                                <input type="hidden" name="idAluno" value="{{aluno._id}}" id="" class="form-control"
+                                    required>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success form-control btn-sm">Salvar alteração</button>
+
+
+                </form>
+            </div>
+
+            <div class="modal-footer text-center">
+                <div class="lead text-info text-center">Para cancelar clica em "X"</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="assets/bootstrap.bundle.min.js" class="img-fluid"></script>
+<script>
+    function alterarNome() {
+        let el = document.getElementById('alterarNome');
+        let minha_modal = new bootstrap.Modal(el);
+        minha_modal.show();
+    }
+
+
+
+
+</script>
